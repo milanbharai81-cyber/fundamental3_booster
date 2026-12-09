@@ -2,8 +2,7 @@
 # Project: Collection Manipulator
 # Python - Data Science
 # Student Data Organizer
-
-from datetime import datetime
+
 
 students = []
 
