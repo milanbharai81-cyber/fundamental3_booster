@@ -7,205 +7,189 @@ from datetime import datetime
 
 students = []
 
+while True:
 
-# Function to Add Student
-def add_student():
-
-    print("\n--- Add Student ---")
-
-    student_id = input("Enter Student ID: ")
-
-    # Check duplicate ID
-    for student in students:
-        if student["identity"][0] == student_id:
-            print("Student ID already exists!")
-            return
-
-    name = input("Enter Student Name: ")
-
-    age = int(input("Enter Age: "))
-
-    grade = input("Enter Grade: ")
-
-    dob = input("Enter Date of Birth (YYYY-MM-DD): ")
-
-    # Validate date
-    datetime.strptime(dob, "%Y-%m-%d")
-
-    subjects = input("Enter Subjects (comma separated): ")
-
-    # Convert subjects into a Set
-    subject_set = set(
-        sub.strip().title()
-        for sub in subjects.split(",")
-        if sub.strip()
-    )
-
-    # Tuple for immutable information
-    identity = (student_id, dob)
-
-    # Dictionary for student details
-    student = {
-        "identity": identity,
-        "name": name,
-        "age": age,
-        "grade": grade,
-        "subjects": subject_set
-    }
-
-    # Add dictionary to List
-    students.append(student)
-
-    print("\nStudent added successfully!")
-
-
-# Function to Display All Students
-def display_students():
-
-    print("\n--- All Student Records ---")
-
-    if not students:
-        print("No student records found!")
-        return
-
-    for student in students:
-
-        print("\nStudent ID:", student["identity"][0])
-        print("Name:", student["name"])
-        print("Age:", student["age"])
-        print("Grade:", student["grade"])
-        print("Date of Birth:", student["identity"][1])
-        print("Subjects:", ", ".join(sorted(student["subjects"])))
-
-
-# Function to Update Student
-def update_student():
-
-    print("\n--- Update Student ---")
-
-    student_id = input("Enter Student ID: ")
-
-    for student in students:
-
-        if student["identity"][0] == student_id:
-
-            print("Leave blank to keep old information.")
-
-            name = input("Enter New Name: ")
-            if name:
-                student["name"] = name
-
-            age = input("Enter New Age: ")
-            if age:
-                student["age"] = int(age)
-
-            grade = input("Enter New Grade: ")
-            if grade:
-                student["grade"] = grade
-
-            subjects = input("Enter New Subjects: ")
-
-            if subjects:
-                student["subjects"] = set(
-                    sub.strip().title()
-                    for sub in subjects.split(",")
-                    if sub.strip()
-                )
-
-            print("Student information updated!")
-            return
-
-    print("Student not found!")
-
-
-# Function to Delete Student
-def delete_student():
-
-    print("\n--- Delete Student ---")
-
-    student_id = input("Enter Student ID: ")
-
-    for student in students:
-
-        if student["identity"][0] == student_id:
-
-            students.remove(student)
-
-            print("Student deleted successfully!")
-            return
-
-    print("Student not found!")
-
-
-# Function to Display Unique Subjects
-def display_subjects():
-
-    print("\n--- Unique Subjects ---")
-
-    unique_subjects = set()
-
-    for student in students:
-        unique_subjects.update(student["subjects"])
-
-    if unique_subjects:
-        for subject in sorted(unique_subjects):
-            print("-", subject)
-    else:
-        print("No subjects available!")
-
-
-# Main Menu
-def main():
-
-    print("================================")
-    print("   STUDENT DATA ORGANIZER")
-    print("   COLLECTION MANIPULATOR")
+    print("\n================================")
+    print("     STUDENT DATA ORGANIZER")
+    print("      COLLECTION MANIPULATOR")
     print("================================")
 
-    while True:
+    print("\n1. Add Student")
+    print("2. Display All Students")
+    print("3. Update Student")
+    print("4. Delete Student")
+    print("5. Display Unique Subjects")
+    print("6. Exit")
 
-        print("\nSelect an Option:")
-        print("1. Add Student")
-        print("2. Display All Students")
-        print("3. Update Student Information")
-        print("4. Delete Student")
-        print("5. Display Unique Subjects")
-        print("6. Exit")
+    choice = input("\nEnter Your Choice: ")
 
-        choice = input("\nEnter Your Choice: ")
+    # 1. Add Student
+    if choice == "1":
 
-        try:
+        print("\n--- Add Student ---")
 
-            if choice == "1":
-                add_student()
+        student_id = input("Enter Student ID: ")
 
-            elif choice == "2":
-                display_students()
+        duplicate = False
 
-            elif choice == "3":
-                update_student()
+        for student in students:
+            if student["identity"][0] == student_id:
+                duplicate = True
 
-            elif choice == "4":
-                delete_student()
+        if duplicate:
+            print("Student ID Already Exists!")
 
-            elif choice == "5":
-                display_subjects()
+        else:
 
-            elif choice == "6":
-                print("\nThank you for using Student Data Organizer!")
-                print("Program Exited Successfully.")
+            name = input("Enter Student Name: ")
+            age = int(input("Enter Age: "))
+            grade = input("Enter Grade: ")
+
+            dob = input("Enter Date of Birth (YYYY-MM-DD): ")
+
+          
+
+            subjects = input("Enter Subjects (comma separated): ")
+
+            subject_set = set(
+                sub.strip().title()
+                for sub in subjects.split(",")
+                if sub.strip()
+            )
+
+            identity = (student_id, dob)
+
+            student = {
+                "identity": identity,
+                "name": name,
+                "age": age,
+                "grade": grade,
+                "subjects": subject_set
+            }
+
+            students.append(student)
+
+            print("\nStudent Added Successfully!")
+
+    # 2. Display All Students
+    elif choice == "2":
+
+        print("\n--- All Student Records ---")
+
+        if len(students) == 0:
+
+            print("No Student Records Found!")
+
+        else:
+
+            for student in students:
+
+                print("\nStudent ID:", student["identity"][0])
+                print("Name:", student["name"])
+                print("Age:", student["age"])
+                print("Grade:", student["grade"])
+                print("Date of Birth:", student["identity"][1])
+                print("Subjects:", ", ".join(sorted(student["subjects"])))
+
+    # 3. Update Student
+    elif choice == "3":
+
+        print("\n--- Update Student ---")
+
+        student_id = input("Enter Student ID: ")
+
+        found = False
+
+        for student in students:
+
+            if student["identity"][0] == student_id:
+
+                found = True
+
+                print("Leave Blank To Keep Old Information.")
+
+                name = input("Enter New Name: ")
+
+                if name:
+                    student["name"] = name
+
+                age = input("Enter New Age: ")
+
+                if age:
+                    student["age"] = int(age)
+
+                grade = input("Enter New Grade: ")
+
+                if grade:
+                    student["grade"] = grade
+
+                subjects = input("Enter New Subjects: ")
+
+                if subjects:
+                    student["subjects"] = set(
+                        sub.strip().title()
+                        for sub in subjects.split(",")
+                        if sub.strip()
+                    )
+
+                print("\nStudent Updated Successfully!")
+
+        if not found:
+            print("Student Not Found!")
+
+    # 4. Delete Student
+    elif choice == "4":
+
+        print("\n--- Delete Student ---")
+
+        student_id = input("Enter Student ID: ")
+
+        found = False
+
+        for student in students:
+
+            if student["identity"][0] == student_id:
+
+                students.remove(student)
+
+                found = True
+
+                print("Student Deleted Successfully!")
+
                 break
 
-            else:
-                print("Invalid Choice! Please try again.")
+        if not found:
+            print("Student Not Found!")
 
-        except ValueError:
-            print("Invalid input! Please enter correct values.")
+    # 5. Display Unique Subjects
+    elif choice == "5":
 
-        except Exception as e:
-            print("Error:", e)
+        print("\n--- Unique Subjects ---")
 
+        unique_subjects = set()
 
-# Run Program
-if __name__ == "__main__":
-    main()
+        for student in students:
+
+            unique_subjects.update(student["subjects"])
+
+        if len(unique_subjects) == 0:
+
+            print("No Subjects Available!")
+
+        else:
+
+            for subject in sorted(unique_subjects):
+
+                print("-", subject)
+
+    # 6. Exit
+    elif choice == "6":
+
+        print("\nThank You For Using Student Data Organizer!")
+        print("Program Exited Successfully.")
+
+        break
+
+    else:
+
+        print("\nInvalid Choice! Please Try Again.")
